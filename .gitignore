@@ -1,0 +1,27 @@
+# ─── Credenciales / configuración local ───
+.env
+.env.local
+.env.*.local
+
+# ─── Caché generado ───
+cache/
+
+# ─── Editor / IDE ───
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# ─── PHP ───
+*.log
+*.swp
+*.swo
+
+# ─── Secreto de firma de tokens QR (NO debe ir al repo) ───
+config/qr_secret.dat
+
+# ─── Herramientas locales / documentación interna ───
+.claude/
+docs/
+.superpowers/
