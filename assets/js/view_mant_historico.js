@@ -173,9 +173,15 @@ function _renderInterventionsHtml(interventions, ctx) {
         const clickAttrs = (isTecnico && i.id)
             ? ` class="${rowClass} mant-row-edit" data-id="${escHtml(String(i.id))}" title="Clic para editar la intervención"`
             : ` class="${rowClass}"`;
+        // Observaciones inline: se muestran directamente en la revisión para
+        // que el técnico las vea sin tener que abrir el editor.
+        const obs = String(i.observaciones ?? '').trim();
+        const obsHtml = obs
+            ? `<div class="mant-cod mant-obs-inline" style="margin-top:3px;white-space:normal">💬 ${escHtml(obs)}</div>`
+            : '';
         return `<tr${clickAttrs}>
             <td class="mant-fecha" style="width:110px">${fecha}</td>
-            <td>${operario}${badge}</td>
+            <td>${operario}${badge}${obsHtml}</td>
             <td class="mant-tiempo" style="width:90px;text-align:right">${tiempoTxt}</td>
         </tr>`;
     }).join('');

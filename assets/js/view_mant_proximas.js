@@ -695,10 +695,9 @@ function abrirModalMarcar(d) {
         consolidada: esConsol,
         sub_tareas: subTareas, // [{orden, tarea, periodicidad, desc_tarea, proxima_revision}, …]
     };
-    if (window.__IS_OPERARIO) {
-        marcarDirectoOperario(_markPayload);
-        return;
-    }
+    // El operario abre el MISMO modal que el técnico para poder introducir
+    // observaciones (antes se marcaba directo sin modal y sin ese campo).
+    // El modal ya preselecciona su número; la API fuerza operario = sesión.
     const consolNote = esConsol && subTareas
         ? `<br><span class="mant-cod" style="color:#c8102e;font-weight:bold">⛓ Acción consolidada: se marcarán las ${subTareas.length} tareas a la vez</span>`
         : '';
