@@ -75,7 +75,19 @@ try {
 
     if ($tipo === 'completada') {
         if ($isOperario) {
-            $fechaInt = date('Y-m-d');
+            // El operario solo puede registrar la revisión dentro de la semana
+            // en curso: entre HOY y HOY+7 días. Ni antes de hoy ni más allá de
+            // una semana. (El técnico/Ricardo no tiene esta restricción.)
+            $hoy    = date('Y-m-d');
+            $limite = date('Y-m-d', strtotime('+7 days'));
+            $fechaInt = trim((string)($payload['fecha_intervencion'] ?? ''));
+            if ($fechaInt === '') $fechaInt = $hoy;
+            if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $fechaInt)) {
+                jsonError('fecha_intervencion inválida');
+            }
+            if ($fechaInt < $hoy || $fechaInt > $limite) {
+                jsonError("Como operario solo puedes registrar la revisión entre hoy ($hoy) y $limite (una semana). No se permite una fecha anterior a hoy ni posterior a una semana.");
+            }
             $horaInicio = date('H:i');
         } else {
             $fechaInt = $payload['fecha_intervencion'] ?? date('Y-m-d');

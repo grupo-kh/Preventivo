@@ -727,6 +727,20 @@ function abrirModalMarcar(d) {
         if (subList) subList.innerHTML = '';
     }
     $('#mark-fecha').value = new Date().toISOString().substring(0, 10);
+    // Restricción de fecha para el OPERARIO: solo puede indicar revisiones de
+    // la semana en curso -> [hoy, hoy+7]. El técnico (Ricardo) sin límite.
+    const _fInput = $('#mark-fecha');
+    if (_fInput) {
+        if (window.__IS_OPERARIO) {
+            const _hoy = new Date().toISOString().substring(0, 10);
+            const _m = new Date(); _m.setDate(_m.getDate() + 7);
+            _fInput.min = _hoy;
+            _fInput.max = _m.toISOString().substring(0, 10);
+        } else {
+            _fInput.removeAttribute('min');
+            _fInput.removeAttribute('max');
+        }
+    }
     // Hora actual prerrellenada (operario puede ajustarla si empezó antes)
     const horaInput = $('#mark-hora-inicio');
     if (horaInput) {
@@ -847,6 +861,19 @@ async function confirmarMarcar() {
     if (tipo === 'no_realizada' && !motivo) {
         showToast('Selecciona el motivo de no realización', 'error');
         return;
+    }
+
+    // Operario: la fecha de revisión debe estar dentro de la semana en curso
+    // [hoy, hoy+7]. El técnico no tiene esta restricción. (El servidor lo
+    // vuelve a validar como medida de seguridad.)
+    if (window.__IS_OPERARIO && tipo === 'completada') {
+        const _hoy = new Date().toISOString().substring(0, 10);
+        const _mx = new Date(); _mx.setDate(_mx.getDate() + 7);
+        const _mxStr = _mx.toISOString().substring(0, 10);
+        if (fechaInt < _hoy || fechaInt > _mxStr) {
+            showToast(`Solo puedes registrar revisiones entre hoy (${_hoy}) y ${_mxStr} (una semana). No antes de hoy ni más allá de una semana.`, 'error');
+            return;
+        }
     }
 
     // Construye los payloads. Si es consolidada, uno por cada sub-tarea
