@@ -28,6 +28,9 @@ include __DIR__ . '/../includes/header.php';
         padding:1px 6px; border-radius:3px; font-size:10px; font-weight:700;
         margin-left:6px; letter-spacing:.3px;
     }
+    /* Botón de export completo a JSON (migración/reimportación). */
+    .mant-export-json { background:#0f766e; color:#fff; border-color:#0f766e; }
+    .mant-export-json:hover { background:#115e59; border-color:#115e59; }
 </style>
 
 <main class="view-main">
@@ -78,6 +81,7 @@ include __DIR__ . '/../includes/header.php';
                 <div class="mant-filters-group mant-filters-actions">
                     <button id="btn-export-csv"  type="button" class="mant-export-btn mant-export-csv"   title="Exportar el filtro actual a CSV">⬇ CSV</button>
                     <button id="btn-export-xlsx" type="button" class="mant-export-btn mant-export-excel" title="Exportar el filtro actual a Excel (.xlsx)">⬇ Excel</button>
+                    <button id="btn-export-json" type="button" class="mant-export-btn mant-export-json" title="Exportar TODAS las tareas preventivas hechas a un archivo JSON (formato estable para reimportar en otra instancia / el servidor)">⬇ JSON (todo)</button>
                     <button id="filter-clear" class="machine-selector-clear" type="button" style="display:none">× Quitar filtros</button>
                 </div>
             </div>

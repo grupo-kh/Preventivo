@@ -671,8 +671,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const btnCsv  = $('#btn-export-csv');
     const btnXlsx = $('#btn-export-xlsx');
+    const btnJson = $('#btn-export-json');
     if (btnCsv)  btnCsv.addEventListener('click',  () => exportarHistorico('csv'));
     if (btnXlsx) btnXlsx.addEventListener('click', () => exportarHistorico('xlsx'));
+    // Export COMPLETO (todas las completadas) en JSON nativo, sin filtros:
+    // descarga directa del endpoint dedicado, para reimportar en otra instancia.
+    if (btnJson) btnJson.addEventListener('click', () => { window.location.href = '../api/mant_historico_export_json.php'; });
 
     // Botones de filtro rápido (Semana / Mes / Mes anterior / Pausadas)
     document.querySelectorAll('.mant-quick-btn').forEach(b => {
