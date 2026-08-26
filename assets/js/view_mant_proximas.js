@@ -1097,6 +1097,22 @@ document.addEventListener('DOMContentLoaded', () => {
         window.location.href = '../api/mant_proximas_tiempos_export.php'
             + (q ? '?' + q : '');
     });
+
+    // ⬇ Export del rango desde-hasta (CSV / XLSX) con TODOS los datos del plan,
+    // para reimportar en el servidor. Respeta el rango y los filtros máquina/periodicidad.
+    const _proxExportUrl = (formato) => {
+        const p = new URLSearchParams();
+        if (_mantFechaDesde) p.set('fecha_desde', _mantFechaDesde);
+        if (_mantFechaHasta) p.set('fecha_hasta', _mantFechaHasta);
+        const m  = $('#machine-selector');      if (m  && m.value)  p.set('cod_maquina_mant', m.value);
+        const pe = $('#periodicidad-selector');  if (pe && pe.value) p.set('periodicidad', pe.value);
+        p.set('formato', formato);
+        return '../api/mant_proximas_plan_export.php?' + p.toString();
+    };
+    const proxCsvBtn  = $('#prox-export-csv');
+    const proxXlsxBtn = $('#prox-export-xlsx');
+    if (proxCsvBtn)  proxCsvBtn.addEventListener('click',  () => { window.location.href = _proxExportUrl('csv');  });
+    if (proxXlsxBtn) proxXlsxBtn.addEventListener('click', () => { window.location.href = _proxExportUrl('xlsx'); });
     // Modal tiempos
     $('#tiempos-modal-close')?.addEventListener('click', cerrarModalTiempos);
     $('#tiempos-modal-backdrop')?.addEventListener('click', cerrarModalTiempos);

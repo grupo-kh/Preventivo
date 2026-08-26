@@ -169,6 +169,12 @@ include __DIR__ . '/../includes/header.php';
                 <button id="prox-tiempos-xlsx" class="machine-selector-clear" type="button"
                         title="Descargar Excel con el tiempo estimado por máquina filtrado al intervalo seleccionado"
                         style="background:#1a4a7a;color:#fff">&#x23F1; Resumen</button>
+                <button id="prox-export-csv" class="machine-selector-clear" type="button"
+                        title="Exportar a CSV las revisiones del rango desde-hasta (todos los datos, para reimportar en el servidor)"
+                        style="background:#0f766e;color:#fff">&#x2B07; CSV</button>
+                <button id="prox-export-xlsx" class="machine-selector-clear" type="button"
+                        title="Exportar a Excel (.xlsx) las revisiones del rango desde-hasta (todos los datos, para reimportar en el servidor)"
+                        style="background:#166534;color:#fff">&#x2B07; Excel</button>
             </div>
 
             <div class="oee-fab-global-grid">
